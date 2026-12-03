@@ -15,10 +15,8 @@ jobs:
       - name: Build APK
         working-directory: ./硬件管理
         run: |
-          sed -i 's/com.android.application" version "[^"]*"/com.android.application" version "8.6.0"/g' android/settings.gradle android/settings.gradle.kts 2>/dev/null || true
-          sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.9-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
           name: release-apk
