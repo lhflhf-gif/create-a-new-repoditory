@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.iotforge.hardware_hub"
+    compileSdk = Math.max(flutter.compileSdkVersion, 34)
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId = "com.iotforge.hardware_hub"
+        // flutter_blue_plus 最低要求 Android API 21 (Android 5.0)
+        minSdk = Math.max(flutter.minSdkVersion, 21)
+        targetSdk = Math.max(flutter.targetSdkVersion, 34)
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // 调试签名用于快速生成可安装 APK；正式发布可替换为自定义 keystore
+            signingConfig = signingConfigs.debug
+            minifyEnabled = false
+            shrinkResources = false
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
